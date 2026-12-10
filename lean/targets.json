@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-111335-E0B9-hanna-a300593-integrality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)\\in\\mathbb Q[[x]]$ satisfy $A(0)=0$ and, for every integer $n\\ge 1$,\n$$\n[x^n]\\exp\\!\\bigl(n^2 A(x)\\bigr)\n=n^3[x^{n-1}]\\exp\\!\\bigl(n^2 A(x)\\bigr).\n$$\nThere is exactly one such series. Hanna’s conjecture is that every ordinary coefficient of this series is an integer, so that $[x^m]A(x)\\in\\mathbb Z$ for every $m\\ge 1$.",
+          "title": "Hanna’s integrality conjecture for OEIS A300593",
+          "value": "The coefficient equation singles out a rational formal series. The conjecture asks whether the recurrence produces an integer at every degree despite its rational divisions."
+        },
+        "zh": {
+          "statement": "设 $A(x)\\in\\mathbb Q[[x]]$ 满足 $A(0)=0$，且对每个整数 $n\\ge 1$ 都有\n$$\n[x^n]\\exp\\!\\bigl(n^2 A(x)\\bigr)\n=n^3[x^{n-1}]\\exp\\!\\bigl(n^2 A(x)\\bigr).\n$$\n这样的级数恰有一个。Hanna 猜想该级数的每个普通系数都是整数，即对每个 $m\\ge 1$，都有 $[x^m]A(x)\\in\\mathbb Z$。",
+          "title": "Hanna 的 OEIS A300593 系数整数性猜想",
+          "value": "系数方程唯一确定一个有理形式级数。猜想问的是，含有有理数除法的递推能否在每个次数都给出整数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "A300593, internal revision #19, second %C: “It is conjectured that this sequence consists entirely of integers.” The defining equation is in %N. The first %e and %O give the zero constant term and starting index 1. The %A line credits Paul D. Hanna, March 9, 2018. The conjecture comment has no separate timestamp.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna is credited with the OEIS conjecture. TrureTuring proves the full ordinary-coefficient assertion for the unique normalized rational series in D5.S1.Recurrence.Algebraic.HannaA300593Integrality.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "617a4cea20b7efd3e6a346caba4cdcbf09bbeef6",
+        "sha256": "8770048b94ce8238cde6d3209c40a00ad8ed111b11ce0c7d8479f137e7071ca2"
+      },
+      "state": "preparing",
+      "target_digest": "0b8e1b061e23b83846f4543fba955578b165e945f3eae491755feb7b50c64b5f"
+    }
+  }
 }
