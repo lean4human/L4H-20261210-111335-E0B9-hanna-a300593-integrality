@@ -24,6 +24,30 @@
           "value": "系数方程唯一确定一个有理形式级数。猜想问的是，含有有理数除法的递推能否在每个次数都给出整数。"
         }
       },
+      "review": {
+        "boundary_cases": "At n=1 the recurrence uses the constant term of the exponential. At m=0 the normalization gives the integer witness zero.",
+        "correspondence": {
+          "conclusion": "Exactly one normalized rational series satisfies the recurrence, and the ordinary coefficient in every degree equals the rational cast of an integer.",
+          "correspondence": "The Lean unique-existence conjunct corresponds to the unique rational series in the manuscript. The coefficient-integrality conjunct covers the conjecture, with degree zero supplied by normalization.",
+          "definitions": "PowerSeries ℚ is the rational formal series type. Formal exp is evaluated by substitution at a scalar multiple of F, and PowerSeries.coeff extracts ordinary coefficients.",
+          "hypotheses": "The constant term of F is zero. At every natural n ≥ 1 its square-scaled formal exponential satisfies the displayed equation of degrees n and n minus one with the cubic multiplier.",
+          "reviewer": "site-review-zYsLLPGKtSVnjX8k7FLYQ6i-c2i8UWUDWQOdv9r__1o",
+          "scope": "The target covers A300593 coefficient integrality and the equivalent A300592 logarithm reading. The asymptotics and neighboring recurrences have their own source coordinates.",
+          "source_statement": "A300593 %N and %e give the ordinary generating series and its defining equation. The second %C asks whether every coefficient in the sequence is an integer."
+        },
+        "dependencies": "The frozen predicate uses Mathlib rational power series operations and formal exponential substitution. The proof draft cites the two matching conclusions of the fixed TrureTuring result.",
+        "domains": "The series is rational. Recurrence indices are positive naturals, power series degrees are naturals and witnesses for coefficient integrality are integers.",
+        "evidence": {
+          "audit_sha256": "1e23174b8345eeb618dab82817eb05d3f2dfe67205ad77d51a7877d20ecec4a6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4d8d36802a31db9f9fc322742fc7bc5f79b5c0cdd5aa6f015b18dd282746ec66"
+        },
+        "nonvacuity": "Unique existence is a target conjunct. The rational recurrence is triangular with nonzero coefficient n squared in the fresh degree.",
+        "preparer": "site-publication-617a4cea20b7efd3e6a346caba4cdcbf09bbeef6",
+        "reviewer": "site-review-zYsLLPGKtSVnjX8k7FLYQ6i-c2i8UWUDWQOdv9r__1o",
+        "source_sha256": "8770048b94ce8238cde6d3209c40a00ad8ed111b11ce0c7d8479f137e7071ca2",
+        "target_digest": "0b8e1b061e23b83846f4543fba955578b165e945f3eae491755feb7b50c64b5f"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "617a4cea20b7efd3e6a346caba4cdcbf09bbeef6",
         "sha256": "8770048b94ce8238cde6d3209c40a00ad8ed111b11ce0c7d8479f137e7071ca2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0b8e1b061e23b83846f4543fba955578b165e945f3eae491755feb7b50c64b5f"
     }
   }
