@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first displayed OEIS series starts at x, and the OEIS offset starts at index 1.",
+      "clause": "normalized-rational-series",
+      "conclusion": "The normalized series has rational degree-zero coefficient zero, which is the cast of the integer zero.",
+      "definitions": "PowerSeries ℚ gives ordinary rational coefficients. PowerSeries.constantCoeff reads degree zero.",
+      "dependencies": "The zero coefficient permits formal exponential substitution and directly covers degree zero in the integrality conclusion.",
+      "hypotheses": "The first source conjunct imposes A(0)=0 and allows arbitrary rational coefficients in positive degrees.",
+      "nonvacuity": "The target requires a source series to exist uniquely, giving a witness for the hypotheses.",
+      "quantifiers": "Both target conjuncts quantify over F in the type of rational formal power series.",
+      "scope_and_credit": "Hanna’s %N and %e specify the ordinary series. The rational domain keeps the definition independent of the conjectured integrality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formal exponential of the zero-constant input has constant coefficient one, as needed on the right at n=1.",
+      "clause": "formal-operations",
+      "conclusion": "Both coefficient calls use this same formal series and read coefficients in the ordinary convention.",
+      "definitions": "Mathlib exp is substituted at a rational constant series times F. PowerSeries.coeff reads the ordinary coefficient of the resulting series.",
+      "dependencies": "The frozen imports provide rational power series, formal exp, substitution, scalar constants and coefficient extraction.",
+      "hypotheses": "The constant coefficient of the scalar multiple of F vanishes because the manuscript normalizes F to have constant term zero.",
+      "nonvacuity": "Only finitely many powers of the zero-constant input contribute at any fixed degree, so the formal expression is defined coefficientwise.",
+      "quantifiers": "The ordinary coefficient operator applies to each natural degree j. For each positive n the recurrence uses its own H.",
+      "scope_and_credit": "The ordinary exponential occurs in Hanna’s %N. The factorial-weighted display in %e gives the companion A300592 EGF.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first instance n=1 uses degree zero of H. The recurrence indices begin at 1 in both the manuscript and Lean.",
+      "clause": "positive-index-recurrence",
+      "conclusion": "The degree n coefficient of H equals n cubed times the degree n minus one coefficient of H, matching OEIS %N.",
+      "definitions": "The exponent uses n squared times F, and the rational multiplier outside the coefficient operation is n cubed.",
+      "dependencies": "The let-bound H is common to the two coefficient calls. The field and exponent operations are rational.",
+      "hypotheses": "The equality is imposed together with the normalization condition. The positivity guard makes natural subtraction n minus one exact.",
+      "nonvacuity": "At n=1 the right coefficient of H is one, so the equation fixes the first coefficient of F to one as in %e.",
+      "quantifiers": "A positive integer n corresponds exactly to a natural n with 1 ≤ n. Every such n must satisfy the equation.",
+      "scope_and_credit": "The equation is Hanna’s A300593 %N and is repeated in %e. The A300595 equation uses a cubic argument in exp.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The normalization fixes degree zero, and the recurrence successively fixes the positive degrees starting at one.",
+      "clause": "unique-rational-solution",
+      "conclusion": "The first conjunct supplies one rational solution and says any other source series equals it.",
+      "definitions": "Such a series means a normalized F with the displayed equality at every positive index.",
+      "dependencies": "The two target conjuncts use the identical source predicate. The dossier records the triangular rational model.",
+      "hypotheses": "The rational uniqueness claim uses normalization and the recurrence. Integrality is a separate target conjunct.",
+      "nonvacuity": "In degree n the coefficient of the new unknown is n squared. This nonzero rational scalar enables the triangular solution.",
+      "quantifiers": "Unique existence ranges over the entire type of rational formal power series satisfying the same source predicate.",
+      "scope_and_credit": "The explicit uniqueness obligation identifies the ordinary series specified by Hanna’s recurrence. His second %C poses integrality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All positive degrees of the sequence are covered. The additional Lean degree m=0 has the witness z=0 from normalization.",
+      "clause": "integer-ordinary-coefficients",
+      "conclusion": "The target asserts positive integrality of every ordinary coefficient of that series, as requested by Hanna’s second %C.",
+      "definitions": "The ordinary rational coefficient PowerSeries.coeff m F equals the rational cast of an integer, expressing integer membership.",
+      "dependencies": "The claim uses ordinary coefficient extraction and the integer cast to Q. The zero-degree argument uses constantCoeff F = 0.",
+      "hypotheses": "The source predicate supplies the normalization and recurrence. The unique existence conjunct identifies F with the series in the manuscript.",
+      "nonvacuity": "The first conjunct establishes a source series, and the second covers all degrees beyond the finite displayed examples.",
+      "quantifiers": "For each F satisfying the source predicate and each natural degree m, Lean requires an integer z that may depend on F and m.",
+      "scope_and_credit": "Hanna’s OEIS %C supplies the conjecture and the fixed TrureTuring theorem supplies its formal proof. Its companion conclusions have their own scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4d8d36802a31db9f9fc322742fc7bc5f79b5c0cdd5aa6f015b18dd282746ec66",
+  "repository": "lean4human/L4H-20261210-111335-E0B9-hanna-a300593-integrality",
+  "reviewer_operation": "site-review-zYsLLPGKtSVnjX8k7FLYQ6i-c2i8UWUDWQOdv9r__1o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source clauses cover the rational normalized series, formal exponential and ordinary coefficient convention, the defining equation for every positive index, existence and uniqueness, and integrality in every ordinary degree. These correspond to %N, the second %C, the first %e and %O of A300593. Lean includes degree zero, which follows immediately from normalization. A300592 expresses the same integrality through its logarithm. The reported asymptotics and linked recurrences have separate source coordinates.",
+  "source_digest": "8770048b94ce8238cde6d3209c40a00ad8ed111b11ce0c7d8479f137e7071ca2",
+  "target_id": "proposition"
+}

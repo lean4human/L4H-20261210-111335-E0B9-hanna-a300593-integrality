@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)\\in\\mathbb Q[[x]]$ satisfy $A(0)=0$",
+      "id": "normalized-rational-series",
+      "lean_fragment": "def hannaA300593Source (F : PowerSeries ℚ) : Prop :=\n  PowerSeries.constantCoeff F = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The exponential is formal, and $[x^j]$ extracts an ordinary coefficient. The zero constant term of $A(x)$ makes the formal exponential well-defined and already gives $[x^0]A(x)=0$.",
+      "id": "formal-operations",
+      "lean_fragment": "let H := (PowerSeries.exp ℚ).subst (PowerSeries.C ((n : ℚ) ^ 2) * F)\n      PowerSeries.coeff n H",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and, for every integer $n\\ge 1$,\n$$\n[x^n]\\exp\\!\\bigl(n^2 A(x)\\bigr)\n=n^3[x^{n-1}]\\exp\\!\\bigl(n^2 A(x)\\bigr).\n$$",
+      "id": "positive-index-recurrence",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n →\n      let H := (PowerSeries.exp ℚ).subst (PowerSeries.C ((n : ℚ) ^ 2) * F)\n      PowerSeries.coeff n H = (n : ℚ) ^ 3 * PowerSeries.coeff (n - 1) H",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There is exactly one such series.",
+      "id": "unique-rational-solution",
+      "lean_fragment": "(∃! F : PowerSeries ℚ, hannaA300593Source F)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Hanna’s conjecture is that every ordinary coefficient of this series is an integer, so that $[x^m]A(x)\\in\\mathbb Z$ for every $m\\ge 1$.",
+      "id": "integer-ordinary-coefficients",
+      "lean_fragment": "∀ F : PowerSeries ℚ, hannaA300593Source F →\n      ∀ m : ℕ, ∃ z : ℤ, PowerSeries.coeff m F = (z : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-617a4cea20b7efd3e6a346caba4cdcbf09bbeef6",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states unique existence of the normalized series and asks for an integer witness for each ordinary coefficient. The proof citation projects these conclusions from a fixed theorem.",
+      "credit": "Paul D. Hanna is credited for the OEIS entry and conjecture. The entry date is March 9, 2018. The conjecture is visible in the second %C of internal revision #19 of April 12, 2026. The complete Lean result is due to TrureTuring.",
+      "motivation": "Hanna’s recurrence fixes every ordinary rational coefficient by a nonzero rational divisor. The conjecture asks whether the resulting coefficients are all integers.",
+      "statement": "Let $A(x)\\in\\mathbb Q[[x]]$ satisfy $A(0)=0$ and, for every integer $n\\ge 1$,\n$$\n[x^n]\\exp\\!\\bigl(n^2 A(x)\\bigr)\n=n^3[x^{n-1}]\\exp\\!\\bigl(n^2 A(x)\\bigr).\n$$\nThere is exactly one such series. Hanna’s conjecture is that every ordinary coefficient of this series is an integer, so that $[x^m]A(x)\\in\\mathbb Z$ for every $m\\ge 1$.",
+      "title": "Hanna’s integrality conjecture for OEIS A300593"
+    },
+    "zh": {
+      "contribution": "Lean 先断言满足归一化和递推的有理形式级数存在且唯一，再要求每个次数的普通系数都有整数见证。固定的上游定理给出这两项结论。",
+      "credit": "条目和猜想归功于 Paul D. Hanna。%A 记载条目日期为 2018 年 3 月 9 日。第 2 条 %C 可见于 2026 年 4 月 12 日的内部第 19 版。完整的 Lean 证明归功于 TrureTuring。",
+      "motivation": "Hanna 的递推逐次确定有理数上的普通系数，每一步都涉及除以非零有理数。猜想要求所得的每个系数都是整数。",
+      "statement": "设 $A(x)\\in\\mathbb Q[[x]]$ 满足 $A(0)=0$，且对每个整数 $n\\ge 1$ 都有\n$$\n[x^n]\\exp\\!\\bigl(n^2 A(x)\\bigr)\n=n^3[x^{n-1}]\\exp\\!\\bigl(n^2 A(x)\\bigr).\n$$\n这样的级数恰有一个。Hanna 猜想该级数的每个普通系数都是整数，即对每个 $m\\ge 1$，都有 $[x^m]A(x)\\in\\mathbb Z$。",
+      "title": "Hanna 的 OEIS A300593 系数整数性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-111335-E0B9-hanna-a300593-integrality",
+  "review_scope": {
+    "boundary_cases": "At n=1 the recurrence uses the constant term of the exponential. At m=0 the normalization gives the integer witness zero.",
+    "correspondence": {
+      "conclusion": "Exactly one normalized rational series satisfies the recurrence, and the ordinary coefficient in every degree equals the rational cast of an integer.",
+      "correspondence": "The Lean unique-existence conjunct corresponds to the unique rational series in the manuscript. The coefficient-integrality conjunct covers the conjecture, with degree zero supplied by normalization.",
+      "definitions": "PowerSeries ℚ is the rational formal series type. Formal exp is evaluated by substitution at a scalar multiple of F, and PowerSeries.coeff extracts ordinary coefficients.",
+      "hypotheses": "The constant term of F is zero. At every natural n ≥ 1 its square-scaled formal exponential satisfies the displayed equation of degrees n and n minus one with the cubic multiplier.",
+      "reviewer": "site-review-zYsLLPGKtSVnjX8k7FLYQ6i-c2i8UWUDWQOdv9r__1o",
+      "scope": "The target covers A300593 coefficient integrality and the equivalent A300592 logarithm reading. The asymptotics and neighboring recurrences have their own source coordinates.",
+      "source_statement": "A300593 %N and %e give the ordinary generating series and its defining equation. The second %C asks whether every coefficient in the sequence is an integer."
+    },
+    "dependencies": "The frozen predicate uses Mathlib rational power series operations and formal exponential substitution. The proof draft cites the two matching conclusions of the fixed TrureTuring result.",
+    "domains": "The series is rational. Recurrence indices are positive naturals, power series degrees are naturals and witnesses for coefficient integrality are integers.",
+    "nonvacuity": "Unique existence is a target conjunct. The rational recurrence is triangular with nonzero coefficient n squared in the fresh degree.",
+    "preparer": "site-publication-617a4cea20b7efd3e6a346caba4cdcbf09bbeef6",
+    "reviewer": "site-review-zYsLLPGKtSVnjX8k7FLYQ6i-c2i8UWUDWQOdv9r__1o",
+    "source_sha256": "8770048b94ce8238cde6d3209c40a00ad8ed111b11ce0c7d8479f137e7071ca2",
+    "target_digest": "0b8e1b061e23b83846f4543fba955578b165e945f3eae491755feb7b50c64b5f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A300593, internal revision #19, second %C: “It is conjectured that this sequence consists entirely of integers.” The defining equation is in %N. The first %e and %O give the zero constant term and starting index 1. The %A line credits Paul D. Hanna, March 9, 2018. The conjecture comment has no separate timestamp.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna is credited with the OEIS conjecture. TrureTuring proves the full ordinary-coefficient assertion for the unique normalized rational series in D5.S1.Recurrence.Algebraic.HannaA300593Integrality.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "617a4cea20b7efd3e6a346caba4cdcbf09bbeef6",
+    "sha256": "8770048b94ce8238cde6d3209c40a00ad8ed111b11ce0c7d8479f137e7071ca2"
+  },
+  "source_digest": "8770048b94ce8238cde6d3209c40a00ad8ed111b11ce0c7d8479f137e7071ca2",
+  "sources": {
+    "README.md": {
+      "sha256": "8770048b94ce8238cde6d3209c40a00ad8ed111b11ce0c7d8479f137e7071ca2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef hannaA300593Source (F : PowerSeries ℚ) : Prop :=\n  PowerSeries.constantCoeff F = 0 ∧\n    ∀ n : ℕ, 1 ≤ n →\n      let H := (PowerSeries.exp ℚ).subst (PowerSeries.C ((n : ℚ) ^ 2) * F)\n      PowerSeries.coeff n H = (n : ℚ) ^ 3 * PowerSeries.coeff (n - 1) H\n\ndef wishpool_target_prop : Prop :=\n  (∃! F : PowerSeries ℚ, hannaA300593Source F) ∧\n    ∀ F : PowerSeries ℚ, hannaA300593Source F →\n      ∀ m : ℕ, ∃ z : ℤ, PowerSeries.coeff m F = (z : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "0b8e1b061e23b83846f4543fba955578b165e945f3eae491755feb7b50c64b5f"
+  },
+  "target_id": "proposition"
+}
